@@ -53,7 +53,8 @@ pnpm preview
 - `navigation`: 메뉴 이름과 순서. 지원 경로는 `about`, `posts`, `cv`
 - `brand`, `topics`, `contactLabels`: 브랜드 표시·연구 관심사·연락처 이름
 - `resources.homeBackground`: 홈 배경 이미지
-- `resources.profileImage`: 홈·소개 페이지의 프로필 사진
+- `resources.profileImage`: 소개 페이지의 프로필 사진
+- `resources.showProfileOnHome`: `true`로 설정하면 홈에도 프로필 사진을 표시합니다.
 - `resources.favicon`: 사이트 아이콘
 
 CV 인쇄·PDF 저장 시 이름 옆에 `prefix`가 표시되고, 상단에 `email`, `homepage`, `github`, `linkedin`, `scholar` 링크가 출력됩니다. 링크 표시 이름은 `contactLabels`에서 관리합니다.

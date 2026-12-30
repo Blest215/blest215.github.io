@@ -34,16 +34,16 @@ const description = kind === 'post' ? post.subtitle || post.title : site.descrip
         <p class="hero-intro">{site.description[lang]}</p>
         <div class="hero-actions">{site.navigation.map(item => <a class="text-link" href={href(lang, item.route)} data-event={item.route === "cv" ? "cv_click" : undefined}>{item.label[lang]} →</a>)}</div>
       </div>
-      {site.resources.profileImage && <img class="profile-photo" src={site.resources.profileImage} alt={site.name[lang]} width="128" height="128" />}
+      {site.resources.showProfileOnHome && site.resources.profileImage && <img class="profile-photo" src={site.resources.profileImage} alt={site.name[lang]} width="128" height="128" />}
     </section>
     <section class="research-summary"><h2>{copy.researchInterests}</h2><p>{site.topics.map((topic, i) => <><span>{topic}</span>{i < site.topics.length - 1 && <span class="topic-separator" aria-hidden="true"> / </span>}</>)}</p></section>
     <section class="section"><div class="section-heading"><h2>{copy.recentWriting}</h2><a class="text-link" href={href(lang, 'posts')}>{copy.allWriting} →</a></div><PostList posts={posts.slice(0, 4)} lang={lang} /></section>
   </>}
 
   {kind === 'about' && <>
-    <header class="page-heading"><p class="eyebrow">{copy.aboutEyebrow}</p><h1>{copy.aboutTitle}</h1><p>{copy.aboutDescription}</p></header>
+    <header class="page-heading about-heading"><p class="eyebrow">{copy.aboutEyebrow}</p><h1>{copy.aboutTitle}</h1><p>{copy.aboutDescription}</p></header>
     <div class="about-grid">
-      {site.resources.profileImage && <img class="profile-photo about-photo" src={site.resources.profileImage} alt={site.name[lang]} width="128" height="128" />}
+      {site.resources.profileImage && <img class="about-photo" src={site.resources.profileImage} alt={site.name[lang]} width="591" height="827" />}
       <div class="prose"><h2>{site.name[lang]}</h2>{copy.aboutParagraphs.map(text => <p>{text}</p>)}<a class="text-link" href={href(lang, 'cv')} data-event="cv_click">{copy.viewCV} →</a></div>
     </div>
   </>}

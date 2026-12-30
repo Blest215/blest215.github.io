@@ -31,7 +31,8 @@
   },
   "resources": {
     "homeBackground": "/resources/images/bonfire.jpg",
-    "profileImage": "",
+    "profileImage": "/resources/images/baek.jpg",
+    "showProfileOnHome": false,
     "favicon": "/resources/icons/favicon-32x32.png"
   },
   "navigation": [
