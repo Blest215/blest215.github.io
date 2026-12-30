@@ -2,69 +2,68 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import matter from 'gray-matter';
-import { marked } from 'marked';
-
-// Kramdown allowed emphasis before Korean particles (e.g. **term)**이다).
-// Keep that archived formatting without rewriting code blocks or source files.
-marked.use({ extensions: [{
-  name: 'koreanStrong', level: 'inline',
-  start: (source) => source.indexOf('**'),
-  tokenizer(source) {
-    const match = /^\*\*([^\n]+?)\*\*(?=[가-힣])/u.exec(source);
-    if (match) return { type: 'koreanStrong', raw: match[0], tokens: this.lexer.inlineTokens(match[1]) };
-  },
-  renderer(token) { return `<strong>${this.parser.parseInline(token.tokens)}</strong>`; },
-}, {
-  name: 'resourceImage', level: 'inline',
-  start: (source) => source.indexOf('!['),
-  tokenizer(source) {
-    const match = /^!\[([^\]\n]*)\]\((\/(?:assets|resources)\/[^)\n]+)\)/.exec(source);
-    if (match) return {
-      type: 'image', raw: match[0], text: match[1],
-      tokens: this.lexer.inlineTokens(match[1]),
-      href: match[2].replace(/^\/assets\//, '/resources/').replace(/ /g, '%20'),
-    };
-  },
-}] });
+import { href } from './routes.mjs';
 
 // Astro bundles this module before prerendering; the source checkout is the cwd.
 export const root = process.cwd();
-export const readJSON = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+export const readJSON = (file, base = root) => JSON.parse(fs.readFileSync(path.join(base, file), 'utf8'));
 // Review approval must survive Windows CRLF ↔ Linux LF checkout conversion.
 export const hash = (value) => createHash('sha256').update(String(value).replace(/\r\n?/g, '\n')).digest('hex');
-export const prefix = (lang) => lang === 'en' ? '/en' : '';
-export const href = (lang, route = '') => `${prefix(lang)}/${route ? route + '/' : ''}`;
-// The archived Kramdown posts contain image paths with unescaped spaces.
-// Normalize only at render time so original files and review hashes stay intact.
-export const markdown = (text) => marked.parse(text);
-export const dateLabel = (date, lang) => new Date(`${date}T00:00:00Z`).toLocaleDateString(lang === 'ko' ? 'ko-KR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+
+export function postPaths(slug, base = root) {
+  if (!/^\d{4}-\d{2}-\d{2}-[a-zA-Z0-9_-]+$/.test(slug || '')) throw new Error('Use a filename such as 2026-11-04-research-note (without .md).');
+  const date = slug.slice(0, 10);
+  const parsed = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) {
+    throw new Error(`Invalid post date: ${slug}`);
+  }
+  return {
+    source: path.join(base, 'content/ko/posts', `${slug}.md`),
+    translation: path.join(base, 'content/en/posts', `${slug}.md`),
+    draft: path.join(base, '.review', slug, 'translation.md'),
+    request: path.join(base, '.review', slug, 'request.json'),
+    prompt: path.join(base, '.review', slug, 'prompt.md'),
+    reviews: path.join(base, 'content/reviews.json'),
+  };
+}
+
+const isPublished = status => status === 'approved' || status === 'legacy';
 
 export function translationStatus(source, translation, review) {
-  if (!review || !translation) return 'pending';
-  if (!['approved', 'legacy'].includes(review.status)) return 'pending';
+  if (!translation || !isPublished(review?.status)) return 'pending';
   if (hash(source) !== review.sourceHash || hash(translation) !== review.translationHash) return 'stale';
   return review.status;
 }
 
-export function getPosts(lang) {
-  const directory = path.join(root, 'content/ko/posts');
-  const reviews = readJSON('content/reviews.json');
-  return fs.readdirSync(directory).filter((name) => name.endsWith('.md')).map((filename) => {
+function parsePost(slug, lang, text, status) {
+  const { data, content } = matter(text);
+  if (typeof data.title !== 'string' || !data.title.trim()) throw new Error(`Missing title: ${lang}/posts/${slug}.md`);
+  const length = content.replace(/```[\s\S]*?```/g, '').length;
+  return {
+    slug, status, content,
+    date: slug.slice(0, 10),
+    title: data.title,
+    subtitle: data.subtitle || '',
+    category: data.categories || '',
+    tags: Array.isArray(data.tags) ? data.tags : (data.tags || '').split(/\s+/).filter(Boolean),
+    minutes: Math.max(1, Math.ceil(length / (lang === 'ko' ? 600 : 1000))),
+    url: href(lang, `posts/${slug}`),
+  };
+}
+
+export function loadPosts(base = root) {
+  const reviews = readJSON('content/reviews.json', base);
+  const posts = { ko: [], en: [] };
+  for (const filename of fs.readdirSync(path.join(base, 'content/ko/posts'))) {
+    if (!filename.endsWith('.md')) continue;
     const slug = filename.slice(0, -3);
-    const source = fs.readFileSync(path.join(directory, filename), 'utf8');
-    const enPath = path.join(root, 'content/en/posts', filename);
-    const translation = fs.existsSync(enPath) ? fs.readFileSync(enPath, 'utf8') : null;
+    const paths = postPaths(slug, base);
+    const source = fs.readFileSync(paths.source, 'utf8');
+    const translation = fs.existsSync(paths.translation) ? fs.readFileSync(paths.translation, 'utf8') : null;
     const status = translationStatus(source, translation, reviews[slug]);
-    if (lang === 'en' && !['approved', 'legacy'].includes(status)) return null;
-    const { data, content } = matter(lang === 'en' ? translation : source);
-    if (!data.title || !/^\d{4}-\d{2}-\d{2}-.+/.test(slug)) throw new Error(`Invalid post: ${filename}`);
-    return {
-      slug, title: data.title, subtitle: data.subtitle || '',
-      category: data.categories || '', date: slug.slice(0, 10),
-      tags: Array.isArray(data.tags) ? data.tags : (data.tags || '').split(/\s+/).filter(Boolean),
-      content, html: markdown(content), status,
-      minutes: Math.max(1, Math.ceil(content.replace(/```[\s\S]*?```/g, '').length / (lang === 'ko' ? 600 : 1000))),
-      url: href(lang, `posts/${slug}`),
-    };
-  }).filter(Boolean).sort((a, b) => b.date.localeCompare(a.date));
+    posts.ko.push(parsePost(slug, 'ko', source, status));
+    if (isPublished(status)) posts.en.push(parsePost(slug, 'en', translation, status));
+  }
+  for (const list of Object.values(posts)) list.sort((a, b) => b.date.localeCompare(a.date));
+  return posts;
 }

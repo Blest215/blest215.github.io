@@ -6,6 +6,8 @@ Astro 기반의 한국어·영어 정적 사이트. GitHub Pages로 배포합니
 
 Node.js 24, pnpm 11.25.0을 사용합니다.
 
+Astro 7.4.7의 최소 Node.js 버전은 22.23.4입니다. `pnpm-workspace.yaml`은 보안 패치가 포함된 `css-select`와 `css-what`을 SVGO 4.1.0에만 적용합니다. SVGO를 업데이트할 때는 이 설정을 제거할 수 있는지 `pnpm audit`과 SVG 테스트로 확인합니다.
+
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
@@ -35,7 +37,9 @@ pnpm preview
 | 번역 검토 기록 | `content/reviews.json` |
 | 페이지 구성 | `src/pages/` |
 | 공통 메뉴·푸터 | `src/layouts/Shell.astro` |
-| 글 목록·CV 표시 | `src/components/` |
+| 홈·글 목록·본문·CV 표시 | `src/components/` |
+| 글 로딩·공개 상태·경로 생성 | `src/lib/content.mjs`, `src/lib/routes.mjs` |
+| Markdown 렌더링·기존 이미지 경로 변환 | `src/lib/markdown.mjs` |
 | 화면·모바일·인쇄 스타일 | `src/styles/site.css` |
 | 이미지·아이콘 | `public/resources/` |
 | 사이트 주소·빌드 설정 | `astro.config.mjs` |

@@ -1,0 +1,38 @@
+---
+import site from '../data/site.json';
+import { href, otherLanguage } from '../lib/routes.mjs';
+import PostList from './PostList.astro';
+
+const { lang, posts } = Astro.props;
+const copy = site.copy[lang];
+const { homeBackground, profileImage, showProfileOnHome } = site.resources;
+const background = homeBackground
+  ? `background-image: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.12)), url(${JSON.stringify(homeBackground)})`
+  : undefined;
+---
+<section class:list={['home-hero', { 'has-background': !!homeBackground }]} style={background}>
+  <div class="hero-copy">
+    <p class="eyebrow">{site.prefix[lang]}</p>
+    <h1>{site.name[lang]}<span class="name-alternate">{site.name[otherLanguage(lang)]}</span></h1>
+    <p class="hero-intro">{site.description[lang]}</p>
+    <div class="hero-actions">
+      {site.navigation.map(({ route, label }) =>
+        <a class="text-link" href={href(lang, route)} data-event={route === 'cv' ? 'cv_click' : undefined}>{label[lang]} →</a>
+      )}
+    </div>
+  </div>
+  {showProfileOnHome && profileImage && <img class="profile-photo" src={profileImage} alt={site.name[lang]} width="128" height="128" />}
+</section>
+<section class="research-summary">
+  <h2>{copy.researchInterests}</h2>
+  <p>{site.topics.map((topic, i) => <>
+    <span>{topic}</span>{i < site.topics.length - 1 && <span class="topic-separator" aria-hidden="true"> / </span>}
+  </>)}</p>
+</section>
+<section class="section">
+  <div class="section-heading">
+    <h2>{copy.recentWriting}</h2>
+    <a class="text-link" href={href(lang, 'posts')}>{copy.allWriting} →</a>
+  </div>
+  <PostList posts={posts.slice(0, 4)} lang={lang} />
+</section>

@@ -2,21 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
-import { root, readJSON, hash, getPosts } from '../src/lib/content.mjs';
+import { root, readJSON, hash, loadPosts, postPaths } from '../src/lib/content.mjs';
+import { validateSite } from '../src/lib/site.mjs';
 import { validateCV } from '../src/lib/cv.mjs';
 
 const writeJSON = (file, data) => fs.writeFileSync(file, JSON.stringify(data, null, 2) + '\n');
-export function postPaths(slug, base = root) {
-  if (!/^\d{4}-\d{2}-\d{2}-[a-zA-Z0-9_-]+$/.test(slug || '')) throw new Error('Use a filename such as 2026-11-04-research-note (without .md).');
-  return {
-    source: path.join(base, 'content/ko/posts', `${slug}.md`),
-    translation: path.join(base, 'content/en/posts', `${slug}.md`),
-    draft: path.join(base, '.review', slug, 'translation.md'),
-    request: path.join(base, '.review', slug, 'request.json'),
-    prompt: path.join(base, '.review', slug, 'prompt.md'),
-    reviews: path.join(base, 'content/reviews.json'),
-  };
-}
+
+export { postPaths };
 
 export function prepare(slug, base = root) {
   const p = postPaths(slug, base);
@@ -71,26 +63,15 @@ export async function translate(slug, { base = root, apiKey = process.env.OPENAI
   const text = (result.output || []).filter(item => item.type === 'message' && item.role === 'assistant').flatMap(item => item.content || []).filter(item => item.type === 'output_text').map(item => item.text).join('\n');
   if (!text.startsWith('---') || !matter(text).data.title || !matter(text).content.trim()) throw new Error('Translation did not return a complete Markdown document.');
   if (hash(fs.readFileSync(p.source, 'utf8')) !== request.sourceHash) throw new Error('The source changed during translation. Prepare again.');
+  if (fs.readFileSync(p.draft, 'utf8') !== source) throw new Error('The review draft changed during translation. Keeping your edits.');
   fs.writeFileSync(p.draft, text.endsWith('\n') ? text : text + '\n');
   return p;
 }
 
 function check() {
-  const site = readJSON('src/data/site.json'), cv = readJSON('src/data/cv.json');
-  if (site.analytics.measurementId && !/^G-[A-Z0-9]+$/.test(site.analytics.measurementId)) throw new Error('Set a valid GA4 G- measurement ID, or leave it empty.');
-  for (const [key, resource] of Object.entries(site.resources)) {
-    if (!resource) continue;
-    if (!resource.startsWith('/resources/') || resource.includes('..')) throw new Error(`Use a /resources/ URL for ${key}.`);
-    if (!fs.existsSync(path.join(root, 'public', resource))) throw new Error(`Resource not found: ${resource}`);
-  }
-  for (const lang of ['ko', 'en']) {
-    if (!site.copy[lang]?.footer) throw new Error(`Site copy is incomplete: ${lang}`);
-    for (const key of Object.keys(site.copy.ko)) {
-      if (!(key in site.copy[lang])) throw new Error(`Missing site copy: ${lang}.${key}`);
-    }
-  }
-  validateCV(cv);
-  const ko = getPosts('ko'), en = getPosts('en');
+  validateSite(readJSON('src/data/site.json'));
+  const cv = validateCV(readJSON('src/data/cv.json'));
+  const { ko, en } = loadPosts();
   for (const post of ko) if (['stale', 'pending'].includes(post.status)) console.warn(`${post.slug}: English ${post.status}; not published.`);
   console.log(`Content valid: ${ko.length} Korean posts, ${en.length} English posts, ${cv.sections.length} CV sections.`);
 }
@@ -105,7 +86,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       approve(slug, reviewerIndex >= 0 ? args[reviewerIndex + 1] : undefined);
       console.log('Approved translation published to content/en/posts.');
     } else if (command === 'check') check();
-    else if (command === 'status') for (const post of getPosts('ko')) console.log(`${post.status.padEnd(9)} ${post.slug}`);
+    else if (command === 'status') for (const post of loadPosts().ko) console.log(`${post.status.padEnd(9)} ${post.slug}`);
     else throw new Error('Usage: node scripts/content.mjs prepare <slug> | translate <slug> | approve <slug> --reviewer <name> | check | status');
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }

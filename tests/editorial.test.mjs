@@ -4,7 +4,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { prepare, approve, translate, postPaths } from '../scripts/content.mjs';
-import { hash, translationStatus, markdown } from '../src/lib/content.mjs';
+import { hash, translationStatus, loadPosts } from '../src/lib/content.mjs';
+import { markdown } from '../src/lib/markdown.mjs';
+import { sitePaths } from '../src/lib/routes.mjs';
 
 const slug = '2026-11-04-research-note';
 const source = '---\ntitle: 연구 노트\ncategories: Research\n---\n한국어 원문입니다.\n\n```python\nprint("hello")\n```\n';
@@ -92,4 +94,60 @@ test('archived images with spaces render as images without changing source files
 test('Kramdown emphasis next to Korean particles renders without modifying fenced code', () => {
   assert.match(markdown('**서비스(service)**이다.'), /<strong>서비스\(service\)<\/strong>이다/);
   assert.match(markdown('```text\n**서비스(service)**이다.\n```'), /<code[^>]*>\*\*서비스\(service\)\*\*이다/);
+});
+
+test('posting dates must be real calendar dates', () => {
+  assert.throws(() => postPaths('2026-02-29-example'), /Invalid post date/);
+  assert.doesNotThrow(() => postPaths('2024-02-29-example'));
+});
+
+test('only published translations appear in routes, lists and language switches', t => {
+  const { base, paths } = fixture(t);
+  const reviews = {};
+  fs.mkdirSync(path.dirname(paths.translation), { recursive: true });
+  for (const [name, status] of [['legacy', 'legacy'], ['reviewed', 'approved'], ['outdated', 'stale'], ['draft', 'pending']]) {
+    const key = slug + '-' + name;
+    const files = postPaths(key, base);
+    fs.writeFileSync(files.source, source);
+    fs.writeFileSync(files.translation, status === 'stale' ? 'unreviewed changes' : english);
+    reviews[key] = { status: status === 'stale' ? 'legacy' : status, sourceHash: hash(source), translationHash: hash(english) };
+  }
+  fs.writeFileSync(paths.reviews, JSON.stringify(reviews));
+  const posts = loadPosts(base);
+  assert.equal(posts.ko.length, 5);
+  assert.equal(posts.ko.find(post => post.slug.endsWith('-outdated')).status, 'stale');
+  assert.deepEqual(posts.en.map(post => post.status).sort(), ['approved', 'legacy']);
+  const pages = sitePaths(posts);
+  const routes = new Map(pages.map(({ params, props }) => [params.route, props]));
+  assert.equal(routes.size, pages.length);
+  assert.equal(routes.get(undefined).alternate, '/en/');
+  assert.equal(routes.get('en').alternate, '/');
+  assert.equal(routes.get('en/posts').posts.length, 2);
+  assert.equal(routes.get('posts').posts.length, 5);
+  assert.ok(routes.get('posts').posts.every(post => !('content' in post)));
+  for (const post of posts.ko) {
+    const route = 'posts/' + post.slug;
+    if (['legacy', 'approved'].includes(post.status)) {
+      assert.equal(routes.get(route).alternate, '/en/' + route + '/');
+      assert.equal(routes.get('en/' + route).alternate, '/' + route + '/');
+    } else {
+      assert.equal(routes.get(route).alternate, null);
+      assert.ok(!routes.has('en/' + route));
+    }
+  }
+});
+
+test('manual draft edits survive an in-flight translation request', async t => {
+  const { base, paths } = fixture(t);
+  const edits = source + 'Manual notes';
+  await assert.rejects(translate(slug, {
+    base, apiKey: 'test', model: 'test',
+    fetcher: async () => {
+      fs.writeFileSync(paths.draft, edits);
+      return { ok: true, json: async () => ({ status: 'completed', output: [
+        { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: english }] },
+      ] }) };
+    },
+  }), /draft changed/);
+  assert.equal(fs.readFileSync(paths.draft, 'utf8'), edits);
 });

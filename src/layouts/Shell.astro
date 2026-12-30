@@ -1,14 +1,15 @@
 ---
 import site from '../data/site.json';
-import { href } from '../lib/content.mjs';
+import { href, otherLanguage } from '../lib/routes.mjs';
+import { isMeasurementId } from '../lib/site.mjs';
 import '../styles/site.css';
 const { lang = 'ko', title = '', description = site.description[lang], route = '', alternate = null, noindex = false } = Astro.props;
 const english = lang === 'en';
 const copy = site.copy[lang];
 const nav = site.navigation;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ga = site.analytics.measurementId;
-const analytics = import.meta.env.PROD && /^G-[A-Z0-9]+$/.test(ga);
+const ga = site.analytics?.measurementId;
+const analytics = import.meta.env.PROD && isMeasurementId(ga);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -20,14 +21,14 @@ const analytics = import.meta.env.PROD && /^G-[A-Z0-9]+$/.test(ga);
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
-    {alternate && <link rel="alternate" hreflang={english ? 'ko' : 'en'} href={new URL(alternate, Astro.site)} />}
+    {alternate && <link rel="alternate" hreflang={otherLanguage(lang)} href={new URL(alternate, Astro.site)} />}
     {!noindex && <link rel="alternate" hreflang={lang} href={canonical} />}
     <meta property="og:type" content={route.startsWith('posts/') ? 'article' : 'website'} />
     <meta property="og:title" content={title || site.name[lang]} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={english ? 'en_US' : 'ko_KR'} />
-    <link rel="icon" href={site.resources.favicon} />
+    {site.resources.favicon && <link rel="icon" href={site.resources.favicon} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{copy.skipContent}</a>

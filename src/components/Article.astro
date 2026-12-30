@@ -1,0 +1,26 @@
+---
+import site from '../data/site.json';
+import { href, dateLabel, otherLanguage } from '../lib/routes.mjs';
+import { markdown } from '../lib/markdown.mjs';
+
+const { lang, post, alternate } = Astro.props;
+const copy = site.copy[lang];
+---
+<article class="article">
+  <header class="article-heading">
+    <a class="text-link" href={href(lang, 'posts')}>← {copy.allWriting}</a>
+    <p class="eyebrow accent">{post.category}</p>
+    <h1>{post.title}</h1>
+    <p class="article-subtitle">{post.subtitle}</p>
+    <div class="article-meta">
+      <time datetime={post.date}>{dateLabel(post.date, lang)}</time>
+      <span>·</span>
+      <span>{copy.minutesRead.replace('{minutes}', String(post.minutes))}</span>
+    </div>
+  </header>
+  <div class="prose article-body" set:html={markdown(post.content)} />
+  <footer class="article-footer">
+    <div class="tags">{post.tags.map(tag => <span>{tag}</span>)}</div>
+    {alternate && <a class="text-link" href={alternate} data-event="language_switch" data-language={otherLanguage(lang)}>{copy.readOtherLanguage} ↗</a>}
+  </footer>
+</article>
