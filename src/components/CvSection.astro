@@ -1,25 +1,22 @@
 ---
-import { cvText, cvPeriod } from '../lib/cv.mjs';
+import { cvText, cvPeriod, publicationSuffix } from '../lib/cv.mjs';
 const { section, lang } = Astro.props;
 const t = (value) => cvText(value, lang);
 const educationLabel = (entry) => [entry.school, entry.department, entry.lab, entry.degree].filter(Boolean).map(t).join(' · ');
 const experienceLabel = (entry) => [entry.project, entry.organization, entry.department, entry.course, entry.role].filter(Boolean).map(t).join(' · ');
 const groups = section.type === 'publications'
-  ? section.groups.map(group => ({
-      title: t(group.title),
-      items: section.items.filter(item => item.group === group.id),
-    }))
+  ? section.items
   : [{ title: '', items: section.items }];
 ---
 <section class="cv-section" id={section.id}>
   <h2>{t(section.title)}</h2>
   <div class="prose">
     {groups.map(group => <>
-      {group.title && <h3>{group.title}</h3>}
+      {group.title && <h3>{t(group.title)}</h3>}
       <ul>{group.items.map(item => <li>
         <span class:list={{'cv-featured': item.featured}}>
           {section.type === 'publications' && <>
-            {item.year}, {t(item.authorRole)}{item.publicationType && <>, {t(item.publicationType)}</>}, “{item.url ? <a href={item.url}>{t(item.title)}</a> : t(item.title)}”, {t(item.venue)}{item.award && <> · {t(item.award)}</>}{item.impactFactor && <> (JCR {item.impactFactor.year} IF: {item.impactFactor.value})</>}
+            {item.year}, {t(item.authorRole)}, “{item.url ? <a href={item.url}>{t(item.title)}</a> : t(item.title)}”, {t(item.venue)}{publicationSuffix(item, lang)}
           </>}
           {section.type === 'education' && <>{educationLabel(item)} <em class="cv-period">{cvPeriod(item)}</em></>}
           {section.type === 'experience' && <>{experienceLabel(item)} <em class="cv-period">{cvPeriod(item)}</em></>}

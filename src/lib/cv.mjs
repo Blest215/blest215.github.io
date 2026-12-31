@@ -2,6 +2,11 @@
 export const cvText = (value, lang) => typeof value === 'string' ? value : value?.[lang] || '';
 export const cvPeriod = (entry) => entry.from ? `${entry.from} – ${entry.to || ''}`.trim() : '';
 
+export function publicationSuffix({ impactFactor, annotation }, lang) {
+  const metric = impactFactor ? ` (JCR ${impactFactor.year} IF: ${impactFactor.value})` : '';
+  return annotation ? `${metric} (${cvText(annotation, lang)})` : metric;
+}
+
 const requiredText = {
   education: ['school'],
   experience: ['organization', 'role'],
@@ -36,17 +41,7 @@ export function validateCV(cv) {
     if (typeof section.type !== 'string' || !Object.hasOwn(requiredText, section.type)) fail(location, 'unsupported section type.');
     if ('body' in section) fail(location, 'replace body with an items array.');
     if (!Array.isArray(section.items)) fail(`${location}.items`, 'use an array of entry objects.');
-    const groups = new Set();
-    if (section.type === 'publications') {
-      if (!Array.isArray(section.groups) || !section.groups.length) fail(`${location}.groups`, 'define publication groups.');
-      for (const group of section.groups) {
-        if (typeof group.id !== 'string' || !group.id.trim() || groups.has(group.id)) fail(`${location}.groups`, 'use unique group ids.');
-        groups.add(group.id);
-        text(group.title, `${location}.groups.${group.id}.title`);
-      }
-    }
-    section.items.forEach((item, index) => {
-      const at = `${location}.items[${index}]`;
+    function validateEntry(item, at) {
       if (!item || typeof item !== 'object' || Array.isArray(item)) fail(at, 'use an entry object.');
       for (const key of requiredText[section.type]) text(item[key], `${at}.${key}`);
       if (['publications', 'awards', 'patents', 'service'].includes(section.type)) year(item.year, `${at}.year`);
@@ -58,8 +53,10 @@ export function validateCV(cv) {
           if (item.to < item.from) fail(`${at}.to`, 'end date must not precede start date.');
         }
       } else if (section.type === 'publications') {
-        if (!groups.has(item.group)) fail(`${at}.group`, 'choose an id from this section’s groups.');
-        for (const key of ['publicationType', 'award']) if (key in item) text(item[key], `${at}.${key}`);
+        for (const key of ['publicationType', 'award']) {
+          if (key in item) fail(`${at}.${key}`, 'use annotation and omit Regular.');
+        }
+        if ('annotation' in item) text(item.annotation, `${at}.annotation`);
         if ('impactFactor' in item) {
           year(item.impactFactor?.year, `${at}.impactFactor.year`);
           if (typeof item.impactFactor?.value !== 'number' || !Number.isFinite(item.impactFactor.value) || item.impactFactor.value < 0) fail(`${at}.impactFactor.value`, 'use a nonnegative number.');
@@ -79,7 +76,18 @@ export function validateCV(cv) {
         if (!Array.isArray(item.details)) fail(`${at}.details`, 'use an array of text values.');
         item.details.forEach((detail, i) => text(detail, `${at}.details[${i}]`));
       }
-    });
+    }
+    if (section.type === 'publications') {
+      if (!section.items.length) fail(`${location}.items`, 'define at least one publication group.');
+      section.items.forEach((group, index) => {
+        const at = `${location}.items[${index}]`;
+        text(group?.title, `${at}.title`);
+        if (!Array.isArray(group.items)) fail(`${at}.items`, 'use an array of publications.');
+        group.items.forEach((item, i) => validateEntry(item, `${at}.items[${i}]`));
+      });
+    } else {
+      section.items.forEach((item, index) => validateEntry(item, `${location}.items[${index}]`));
+    }
   }
   return cv;
 }

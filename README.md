@@ -142,7 +142,7 @@ OpenAI Responses API로 초안만 생성하며, 공개에는 별도 검토·승�
 | --- | --- | --- |
 | `education` | `school`, `from` | `to`, `department`, `lab`, `degree` |
 | `experience` | `organization`, `role`, `from` | `to`, `department`, `course`, `project` |
-| `publications` | `group`, `year`, `authorRole`, `title`, `venue` | `publicationType`, `award`, `impactFactor`, `url` |
+| `publications` (논문별) | `year`, `authorRole`, `title`, `venue` | `impactFactor`, `url`, `annotation` |
 | `patents` | `year`, `inventorRole`, `status`, `title`, `jurisdiction` | `url` |
 | `service` | `year`, `organization`, `event`, `role` | — |
 | `awards` | `year`, `event`, `distinction` | `toYear` |
@@ -150,11 +150,35 @@ OpenAI Responses API로 초안만 생성하며, 공개에는 별도 검토·승�
 
 - 번역이 필요한 텍스트는 `{ "ko": "...", "en": "..." }`, 공통 텍스트는 문자열 하나로 관리합니다.
 - 날짜는 `YYYY.MM`, 연도는 숫자입니다. 종료일이 없으면 `to: null`로 둡니다.
-- 논문 섹션에는 `groups` 배열을 정의하고 각 항목의 `group`에 해당 `id`를 지정합니다.
 - JCR 지표는 `impactFactor: { "year": 2024, "value": 5.8 }`처럼 기준 연도를 함께 기록합니다.
 - 추가 설명은 `details` 배열, 강조 표시는 `featured: true`로 지정합니다.
 - 배열 순서가 화면 순서입니다. 텍스트 필드는 Markdown이 아닌 일반 문자열입니다.
 - CV 화면의 인쇄 기능으로 현재 언어의 PDF를 저장할 수 있습니다.
+
+### 논문 그룹과 주석
+
+`publications` 섹션의 `items`에 아래와 같은 그룹을 추가합니다. 각 그룹의 `title`은 소제목이고, 그 아래 `items`에는 논문을 표시할 순서대로 넣습니다.
+
+```json
+{
+  "title": "International Conferences",
+  "items": [
+    {
+      "year": 2026,
+      "authorRole": { "ko": "제1저자", "en": "1st author" },
+      "title": "Example paper",
+      "venue": "Example conference",
+      "annotation": { "ko": "게재 확정", "en": "accepted" }
+    }
+  ]
+}
+```
+
+논문 유형, 수상 내역, 게재 상태는 `annotation`에 괄호 없이 입력합니다. 학술지·학회명 뒤에 괄호로 표시되며 JCR 지표가 있으면 그 뒤에 붙습니다.
+
+- 일반 논문은 `Regular` 표기를 생략합니다. 수상 내역이나 게재 상태가 있으면 해당 내용만 입력합니다.
+- 두 언어에서 같은 문구를 쓰려면 `"annotation": "Poster"`처럼 지정합니다.
+- 언어별 수상명은 `"annotation": { "ko": "우수논문상", "en": "Best paper" }`처럼 지정합니다.
 
 ## 접속 통계
 

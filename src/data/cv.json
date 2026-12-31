@@ -148,386 +148,397 @@
         "en": "Publications"
       },
       "type": "publications",
-      "groups": [
-        {
-          "id": "journals",
-          "title": "SCI(E) Journals"
-        },
-        {
-          "id": "international",
-          "title": "International Conferences"
-        },
-        {
-          "id": "domestic",
-          "title": "Domestic"
-        }
-      ],
       "items": [
         {
-          "group": "journals",
-          "year": 2025,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "Hierarchical Decentralized Autoscaling for Spatio-temporal Load Bursts",
-          "venue": "IEEE TSC",
-          "impactFactor": {
-            "year": 2024,
-            "value": 5.8
-          }
+          "title": "SCI(E) Journals",
+          "items": [
+            {
+              "year": 2027,
+              "authorRole": {
+                "ko": "제3저자",
+                "en": "3rd author"
+              },
+              "title": "Global-Local Joint Optimization for Hierarchical Federated Learning in Large-Scale IoT Systems",
+              "venue": "IEEE TPDS",
+              "impactFactor": {
+                "year": 2025,
+                "value": 5.9
+              },
+              "annotation": "in-press"
+            },
+            {
+              "year": 2025,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": "Hierarchical Decentralized Autoscaling for Spatio-temporal Load Bursts",
+              "venue": "IEEE TSC",
+              "impactFactor": {
+                "year": 2025,
+                "value": 6.2
+              }
+            },
+            {
+              "year": 2025,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "Effective Selection of Public IoT Services by Learning Uncertain Environmental Factors Using Fingerprint Attention",
+              "venue": "Applied Intelligence",
+              "impactFactor": {
+                "year": 2025,
+                "value": 3.5
+              },
+              "featured": true
+            },
+            {
+              "year": 2025,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "MultiFedRL: Efficient Training of Service Agents for Heterogeneous Internet of Things Environments",
+              "venue": "IEEE IoT Journal",
+              "impactFactor": {
+                "year": 2025,
+                "value": 8.7
+              },
+              "featured": true
+            },
+            {
+              "year": 2024,
+              "authorRole": {
+                "ko": "제3저자",
+                "en": "3rd author"
+              },
+              "title": "Personalized User Models in a Real-world Edge Computing Environment: A Peer-to-peer Federated Learning Framework",
+              "venue": "JWE",
+              "impactFactor": {
+                "year": 2024,
+                "value": 1
+              }
+            },
+            {
+              "year": 2023,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": "Fully Decentralized Horizontal Autoscaling for Burst of Load in Fog Computing",
+              "venue": "JWE",
+              "impactFactor": {
+                "year": 2023,
+                "value": 0.7
+              }
+            },
+            {
+              "year": 2022,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "Dynamic and Effect-driven Output Service Selection for IoT Environments Using Deep Reinforcement Learning",
+              "venue": "IEEE IoT Journal",
+              "impactFactor": {
+                "year": 2022,
+                "value": 10.6
+              },
+              "featured": true
+            },
+            {
+              "year": 2020,
+              "authorRole": {
+                "ko": "교신저자",
+                "en": "Corresponding author"
+              },
+              "title": "A Human-centric and Environment-aware Testing Framework for Providing Safe and Reliable Cyber-Physical System Services",
+              "venue": "JWE",
+              "impactFactor": {
+                "year": 2020,
+                "value": 0.617
+              }
+            }
+          ]
         },
         {
-          "group": "journals",
-          "year": 2025,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Effective Selection of Public IoT Services by Learning Uncertain Environmental Factors Using Fingerprint Attention",
-          "venue": "Applied Intelligence",
-          "impactFactor": {
-            "year": 2024,
-            "value": 3.5
-          },
-          "featured": true
+          "title": "International Conferences",
+          "items": [
+            {
+              "year": 2027,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "NUNCHI: Understanding and Addressing Contextually Inappropriate Behaviors of AI Agents in Smart-Device Control",
+              "venue": "CHI",
+              "featured": true,
+              "annotation": "accepted"
+            },
+            {
+              "year": 2026,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "LANCE: Linguistic Agent Network for Cooperative Ensemble of Heterogeneous Physical AI Services",
+              "venue": "IEEE ICWS",
+              "featured": true
+            },
+            {
+              "year": 2025,
+              "authorRole": {
+                "ko": "제3저자",
+                "en": "3rd author"
+              },
+              "title": "Troubleshooting Microservices with Heterogeneous Graph Neural Network",
+              "venue": "ICWE",
+              "annotation": "Poster"
+            },
+            {
+              "year": 2025,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": "WYSIMWYG: Simulation-based Decision Support for Data Distribution of Hyperlocal Services in Edge Cloud Environments",
+              "venue": "CHI",
+              "annotation": "Late-Breaking Work"
+            },
+            {
+              "year": 2024,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": "Effective Model Replacement for Solving Objective Mismatches in Pre-trained Model Compositions",
+              "venue": "APSEC"
+            },
+            {
+              "year": 2024,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": "HiDRA: A Hierarchical Decentralized Reactive Autoscaler for Spatio-temporal Bursts of Load",
+              "venue": "IEEE ICWS",
+              "annotation": "Work-in-progress"
+            },
+            {
+              "year": 2024,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": "EPFLU: Efficient Peer-to-peer Federated Learning for Personalized User Models in Edge-Cloud Environments",
+              "venue": "BECS",
+              "annotation": "Workshop"
+            },
+            {
+              "year": 2023,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "Learning-based Quality of Experience Prediction for Selecting Web of Things Services in Public Spaces",
+              "venue": "ICWE",
+              "annotation": "Ph.D. Symposium"
+            },
+            {
+              "year": 2023,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": "DESA: Decentralized Self-Adaptive Horizontal Autoscaling for Bursts of Load in Fog Computing",
+              "venue": "BECS",
+              "annotation": "Workshop"
+            },
+            {
+              "year": 2020,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": "Cache-sharing Distributed Service Registry for Highly Dynamic V2X Environments",
+              "venue": "IEEE COMPSAC",
+              "annotation": "Fast abstract"
+            },
+            {
+              "year": 2019,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "Effect-driven Dynamic Selection of Physical Media for Visual IoT Services using Reinforcement Learning",
+              "venue": "IEEE ICWS",
+              "featured": true
+            },
+            {
+              "year": 2019,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": "Environment-aware and Human-centric Software Testing Framework for Cyber-Physical Systems",
+              "venue": "MATWEP",
+              "annotation": "Workshop"
+            },
+            {
+              "year": 2019,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "VR-Powered Scenario-Based Testing for Visual and Acoustic Web of Things Services",
+              "venue": "ICWE",
+              "annotation": "Demo"
+            },
+            {
+              "year": 2019,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "Effect-Driven Selection of Web of Things Services in Cyber-Physical Systems Using Reinforcement Learning",
+              "venue": "ICWE",
+              "annotation": "Ph.D. Symposium"
+            },
+            {
+              "year": 2018,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "Spatio-Cohesive Service Selection Using Machine Learning in Dynamic IoT Environments",
+              "venue": "ICWE",
+              "annotation": "Short"
+            },
+            {
+              "year": 2017,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": "Spatially Cohesive Service Discovery and Dynamic Service Handover for Distributed IoT Environments",
+              "venue": "ICWE",
+              "featured": true
+            }
+          ]
         },
         {
-          "group": "journals",
-          "year": 2025,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "MultiFedRL: Efficient Training of Service Agents for Heterogeneous Internet of Things Environments",
-          "venue": "IEEE IoT Journal",
-          "impactFactor": {
-            "year": 2024,
-            "value": 8.9
-          },
-          "featured": true
-        },
-        {
-          "group": "journals",
-          "year": 2024,
-          "authorRole": {
-            "ko": "제3저자",
-            "en": "3rd author"
-          },
-          "title": "Personalized User Models in a Real-world Edge Computing Environment: A Peer-to-peer Federated Learning Framework",
-          "venue": "JWE",
-          "impactFactor": {
-            "year": 2024,
-            "value": 1.0
-          }
-        },
-        {
-          "group": "journals",
-          "year": 2023,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "Fully Decentralized Horizontal Autoscaling for Burst of Load in Fog Computing",
-          "venue": "JWE",
-          "impactFactor": {
-            "year": 2023,
-            "value": 0.7
-          }
-        },
-        {
-          "group": "journals",
-          "year": 2022,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Dynamic and Effect-driven Output Service Selection for IoT Environments Using Deep Reinforcement Learning",
-          "venue": "IEEE IoT Journal",
-          "impactFactor": {
-            "year": 2022,
-            "value": 10.6
-          },
-          "featured": true
-        },
-        {
-          "group": "journals",
-          "year": 2020,
-          "authorRole": {
-            "ko": "교신저자",
-            "en": "Corresponding author"
-          },
-          "title": "A Human-centric and Environment-aware Testing Framework for Providing Safe and Reliable Cyber-Physical System Services",
-          "venue": "JWE",
-          "impactFactor": {
-            "year": 2020,
-            "value": 0.617
-          }
-        },
-        {
-          "group": "international",
-          "year": 2026,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "LANCE: Linguistic Agent Network for Cooperative Ensemble of Heterogeneous Physical AI Services",
-          "venue": "IEEE ICWS",
-          "publicationType": "Regular",
-          "featured": true
-        },
-        {
-          "group": "international",
-          "year": 2025,
-          "authorRole": {
-            "ko": "제3저자",
-            "en": "3rd author"
-          },
-          "title": "Troubleshooting Microservices with Heterogeneous Graph Neural Network",
-          "venue": "ICWE",
-          "publicationType": "Poster"
-        },
-        {
-          "group": "international",
-          "year": 2025,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "WYSIMWYG: Simulation-based Decision Support for Data Distribution of Hyperlocal Services in Edge Cloud Environments",
-          "venue": "CHI",
-          "publicationType": "Late-Breaking Work"
-        },
-        {
-          "group": "international",
-          "year": 2024,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "Effective Model Replacement for Solving Objective Mismatches in Pre-trained Model Compositions",
-          "venue": "APSEC",
-          "publicationType": "Regular"
-        },
-        {
-          "group": "international",
-          "year": 2024,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "HiDRA: A Hierarchical Decentralized Reactive Autoscaler for Spatio-temporal Bursts of Load",
-          "venue": "IEEE ICWS",
-          "publicationType": "Work-in-progress"
-        },
-        {
-          "group": "international",
-          "year": 2024,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "EPFLU: Efficient Peer-to-peer Federated Learning for Personalized User Models in Edge-Cloud Environments",
-          "venue": "BECS",
-          "publicationType": "Workshop"
-        },
-        {
-          "group": "international",
-          "year": 2023,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Learning-based Quality of Experience Prediction for Selecting Web of Things Services in Public Spaces",
-          "venue": "ICWE",
-          "publicationType": "Ph.D. Symposium"
-        },
-        {
-          "group": "international",
-          "year": 2023,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "DESA: Decentralized Self-Adaptive Horizontal Autoscaling for Bursts of Load in Fog Computing",
-          "venue": "BECS",
-          "publicationType": "Workshop"
-        },
-        {
-          "group": "international",
-          "year": 2020,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "Cache-sharing Distributed Service Registry for Highly Dynamic V2X Environments",
-          "venue": "IEEE COMPSAC",
-          "publicationType": "Fast abstract"
-        },
-        {
-          "group": "international",
-          "year": 2019,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Effect-driven Dynamic Selection of Physical Media for Visual IoT Services using Reinforcement Learning",
-          "venue": "IEEE ICWS",
-          "publicationType": "Regular",
-          "featured": true
-        },
-        {
-          "group": "international",
-          "year": 2019,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "Environment-aware and Human-centric Software Testing Framework for Cyber-Physical Systems",
-          "venue": "MATWEP",
-          "publicationType": "Workshop"
-        },
-        {
-          "group": "international",
-          "year": 2019,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "VR-Powered Scenario-Based Testing for Visual and Acoustic Web of Things Services",
-          "venue": "ICWE",
-          "publicationType": "Demo"
-        },
-        {
-          "group": "international",
-          "year": 2019,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Effect-Driven Selection of Web of Things Services in Cyber-Physical Systems Using Reinforcement Learning",
-          "venue": "ICWE",
-          "publicationType": "Ph.D. Symposium"
-        },
-        {
-          "group": "international",
-          "year": 2018,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Spatio-Cohesive Service Selection Using Machine Learning in Dynamic IoT Environments",
-          "venue": "ICWE",
-          "publicationType": "Short"
-        },
-        {
-          "group": "international",
-          "year": 2017,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Spatially Cohesive Service Discovery and Dynamic Service Handover for Distributed IoT Environments",
-          "venue": "ICWE",
-          "publicationType": "Regular",
-          "featured": true
-        },
-        {
-          "group": "domestic",
-          "year": 2021,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Service Selection Using Multi-agent Reinforcement Learning to Minimize Physical Interference Between Internet of Things Services",
-          "venue": "KSC",
-          "publicationType": "Regular"
-        },
-        {
-          "group": "domestic",
-          "year": 2020,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Development of Platform-independent IoT Service Framework for Solving Heterogeneity Problem",
-          "venue": "KSC",
-          "publicationType": "Regular"
-        },
-        {
-          "group": "domestic",
-          "year": 2019,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "An Optimization Method for Perceived Quality of Services in Service-oriented V2X Software Environments",
-          "venue": "Journal of KIISE"
-        },
-        {
-          "group": "domestic",
-          "year": 2019,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "VR-based Simulation for Evaluation of Quality of Visual Services in IoT Environments",
-          "venue": "KIISE TCP"
-        },
-        {
-          "group": "domestic",
-          "year": 2019,
-          "authorRole": {
-            "ko": "제2저자",
-            "en": "2nd author"
-          },
-          "title": "Optimizing Perceived Quality of Services in Service-oriented V2X Software Environments",
-          "venue": "KCSE",
-          "publicationType": "Regular",
-          "award": {
-            "ko": "우수논문상",
-            "en": "Best paper"
-          }
-        },
-        {
-          "group": "domestic",
-          "year": 2018,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "VR-based Simulation for Evaluating Service Quality of Visual Services in IoT Environments",
-          "venue": "KSC",
-          "publicationType": "Regular",
-          "award": {
-            "ko": "우수발표논문상",
-            "en": "Best presentation paper"
-          }
-        },
-        {
-          "group": "domestic",
-          "year": 2016,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Dynamic Discovery of Geographically Cohesive Services in Internet of Things Environments",
-          "venue": "Journal of KIISE"
-        },
-        {
-          "group": "domestic",
-          "year": 2016,
-          "authorRole": {
-            "ko": "제1저자",
-            "en": "1st author"
-          },
-          "title": "Dynamic Discovery of Geographically Cohesive Services in Internet of Things Environments",
-          "venue": "KCSE",
-          "publicationType": "Regular",
-          "award": {
-            "ko": "우수논문상",
-            "en": "Best paper"
-          }
+          "title": "Domestic",
+          "items": [
+            {
+              "year": 2021,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": {
+                "ko": "사물인터넷 서비스의 물리적 효과 간섭 최소화를 위한 다중 에이전트 강화학습 기반 서비스 선택 기법",
+                "en": "Service Selection Using Multi-agent Reinforcement Learning to Minimize Physical Interference Between Internet of Things Services"
+              },
+              "venue": "KSC"
+            },
+            {
+              "year": 2020,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": {
+                "ko": "이종성 문제 해결을 위한 플랫폼 독립적인 IoT 서비스 프레임워크",
+                "en": "Development of Platform-independent IoT Service Framework for Solving Heterogeneity Problem"
+              },
+              "venue": "KSC"
+            },
+            {
+              "year": 2019,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": {
+                "ko": "서비스 기반 V2X 소프트웨어 환경에서의 서비스 소비 품질 최적화 방법",
+                "en": "An Optimization Method for Perceived Quality of Services in Service-oriented V2X Software Environments"
+              },
+              "venue": "Journal of KIISE"
+            },
+            {
+              "year": 2019,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": {
+                "ko": "IoT 환경에서 시각적 서비스의 효과적인 품질 측정을 위한 VR 기반 시뮬레이션 방법",
+                "en": "VR-based Simulation for Evaluation of Quality of Visual Services in IoT Environments"
+              },
+              "venue": "KIISE TCP"
+            },
+            {
+              "year": 2019,
+              "authorRole": {
+                "ko": "제2저자",
+                "en": "2nd author"
+              },
+              "title": {
+                "ko": "서비스 기반 V2X 소프트웨어 환경에서의 서비스 소비 품질 최적화 방법",
+                "en": "Optimizing Perceived Quality of Services in Service-oriented V2X Software Environments"
+              },
+              "venue": "KCSE",
+              "annotation": {
+                "ko": "우수논문상",
+                "en": "Best paper"
+              }
+            },
+            {
+              "year": 2018,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": {
+                "ko": "IoT 환경에서 시각적 서비스의 효과적인 품질 측정을 위한 VR 기반 시뮬레이션 방법",
+                "en": "VR-based Simulation for Evaluating Service Quality of Visual Services in IoT Environments"
+              },
+              "venue": "KSC",
+              "annotation": {
+                "ko": "우수발표논문상",
+                "en": "Best presentation paper"
+              }
+            },
+            {
+              "year": 2016,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": {
+                "ko": "사물인터넷 환경에서 지리적 응집도를 고려한 동적 서비스 검색방법",
+                "en": "Dynamic Discovery of Geographically Cohesive Services in Internet of Things Environments"
+              },
+              "venue": "Journal of KIISE"
+            },
+            {
+              "year": 2016,
+              "authorRole": {
+                "ko": "제1저자",
+                "en": "1st author"
+              },
+              "title": {
+                "ko": "사물인터넷 환경에서 지리적 응집도를 고려한 동적 서비스 검색방법",
+                "en": "Dynamic Discovery of Geographically Cohesive Services in Internet of Things Environments"
+              },
+              "venue": "KCSE",
+              "annotation": {
+                "ko": "우수논문상",
+                "en": "Best paper"
+              }
+            }
+          ]
         }
       ]
     },
@@ -613,7 +624,10 @@
             "ko": "출원",
             "en": "Application"
           },
-          "title": "Method and Apparatus for Federated Learning based on Multi-dimensional Clustering",
+          "title": {
+            "ko": "다중 차원 클러스터링 기반의 연합 학습 방법 및 장치",
+            "en": "Method and Apparatus for Federated Learning based on Multi-dimensional Clustering"
+          },
           "jurisdiction": {
             "ko": "대한민국",
             "en": "Republic of Korea"
@@ -629,7 +643,10 @@
             "ko": "출원",
             "en": "Application"
           },
-          "title": "Effective Model Replacement for Solving Objective Mismatches in Pre-trained Model Compositions",
+          "title": {
+            "ko": "사전 학습된 기계 학습 모델 조합의 목표 불일치 해결을 위한 효과적인 모델 대체 기법",
+            "en": "Effective Model Replacement for Solving Objective Mismatches in Pre-trained Model Compositions"
+          },
           "jurisdiction": {
             "ko": "대한민국",
             "en": "Republic of Korea"
@@ -645,7 +662,10 @@
             "ko": "출원",
             "en": "Application"
           },
-          "title": "Method and System for Decentralized Self-Adaptive Horizontal Autoscale for Bursts of Load in Fog Computing",
+          "title": {
+            "ko": "포그 컴퓨팅에서 급격한 부하 증가 대응을 위한 분산 자기-적응형 수평 오토스케일 방법 및 시스템",
+            "en": "Method and System for Decentralized Self-Adaptive Horizontal Autoscale for Bursts of Load in Fog Computing"
+          },
           "jurisdiction": {
             "ko": "대한민국",
             "en": "Republic of Korea"
@@ -661,7 +681,10 @@
             "ko": "등록",
             "en": "Registration"
           },
-          "title": "Method and System for Effective Selection of Public IoT Services by Learning Environmental Factors Using Fingerprint Attention",
+          "title": {
+            "ko": "지문 어텐션 기반 환경 요소 학습을 통한 공공 사물인터넷 서비스의 효과적인 선택 방법 및 시스템",
+            "en": "Method and System for Effective Selection of Public IoT Services by Learning Environmental Factors Using Fingerprint Attention"
+          },
           "jurisdiction": {
             "ko": "대한민국",
             "en": "Republic of Korea"
@@ -677,7 +700,10 @@
             "ko": "등록",
             "en": "Registration"
           },
-          "title": "Electronic Device For Effect-Driven Dynamic Selection of Physical Media For Visual IoT Service Using Reinforcement Learning And Operating Method Thereof",
+          "title": {
+            "ko": "시각적 IoT 서비스를 위한 강화학습 및 효과도 기반 동적 미디어 선택을 위한 전자 장치 및 그의 동작 방법",
+            "en": "Electronic Device For Effect-Driven Dynamic Selection of Physical Media For Visual IoT Service Using Reinforcement Learning And Operating Method Thereof"
+          },
           "jurisdiction": {
             "ko": "대한민국",
             "en": "Republic of Korea"
@@ -693,7 +719,10 @@
             "ko": "등록",
             "en": "Registration"
           },
-          "title": "VR-powered Scenario-based Testing Method And Apparatus For Visual And Acoustic Web Of Things Service",
+          "title": {
+            "ko": "시각 및 음향 사물 웹 서비스의 가상 현실 기반 시나리오 테스팅 방법 및 장치",
+            "en": "VR-powered Scenario-based Testing Method And Apparatus For Visual And Acoustic Web Of Things Service"
+          },
           "jurisdiction": {
             "ko": "대한민국",
             "en": "Republic of Korea"
@@ -709,7 +738,10 @@
             "ko": "등록",
             "en": "Registration"
           },
-          "title": "Spatio-cohesive Service Discovery And Dynamic Service Handover For Distributed IoT Environments",
+          "title": {
+            "ko": "분산 IoT 환경을 위한 공간-응집 서비스 검색 및 동적 서비스 이양",
+            "en": "Spatio-cohesive Service Discovery And Dynamic Service Handover For Distributed IoT Environments"
+          },
           "jurisdiction": {
             "ko": "대한민국",
             "en": "Republic of Korea"
@@ -725,7 +757,10 @@
             "ko": "등록",
             "en": "Registration"
           },
-          "title": "Optimizing Perceived Quality Of Services By Utilizing Genetic Algorithm In Service-oriented V2X Software Environments",
+          "title": {
+            "ko": "서비스 기반 V2X 소프트웨어 환경에서의 유전 알고리즘을 활용한 서비스 소비 품질 최적화 방법",
+            "en": "Optimizing Perceived Quality Of Services By Utilizing Genetic Algorithm In Service-oriented V2X Software Environments"
+          },
           "jurisdiction": {
             "ko": "대한민국",
             "en": "Republic of Korea"
@@ -1133,7 +1168,10 @@
             "en": "Best Paper Award"
           },
           "details": [
-            "Optimizing Perceived Quality of Services in Service-oriented V2X Software Environments"
+            {
+              "ko": "서비스 기반 V2X 소프트웨어 환경에서의 서비스 소비 품질 최적화 방법",
+              "en": "Optimizing Perceived Quality of Services in Service-oriented V2X Software Environments"
+            }
           ]
         },
         {
@@ -1144,7 +1182,10 @@
             "en": "Best Presentation Award"
           },
           "details": [
-            "VR-based Simulation for Evaluating Service Quality of Visual Services in IoT Environments"
+            {
+              "ko": "IoT 환경에서 시각적 서비스의 효과적인 품질 측정을 위한 VR 기반 시뮬레이션 방법",
+              "en": "VR-based Simulation for Evaluating Service Quality of Visual Services in IoT Environments"
+            }
           ]
         },
         {
@@ -1169,7 +1210,10 @@
             "en": "Best Paper Award"
           },
           "details": [
-            "Dynamic Discovery of Geographically Cohesive Services in Internet of Things Environments"
+            {
+              "ko": "사물인터넷 환경에서 지리적 응집도를 고려한 동적 서비스 검색방법",
+              "en": "Dynamic Discovery of Geographically Cohesive Services in Internet of Things Environments"
+            }
           ]
         }
       ]
